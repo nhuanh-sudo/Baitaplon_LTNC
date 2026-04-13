@@ -1,8 +1,8 @@
 package com.auction.client.model;
 
+
 import com.auction.client.Enum.AuctionStatus;
 import com.auction.client.observer.Observer;
-import com.auction.client.model.User;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

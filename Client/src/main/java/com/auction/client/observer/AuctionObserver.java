@@ -1,7 +1,6 @@
 package com.auction.client.observer;
 
 import com.auction.client.model.Auction;
-import com.auction.client.observer.Observer;
 
 public class AuctionObserver implements Observer{
     private String name;

@@ -1,6 +1,7 @@
 package com.auction.client.model;
 
 import java.time.LocalDateTime;
+
 public abstract class BaseEntity {
     protected Long id;
     protected LocalDateTime createdAt;
