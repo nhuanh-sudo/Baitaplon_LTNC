@@ -1,8 +1,7 @@
-package com.auction.client.model;
+package model;
 
-import com.auction.client.Enum.SystemRole;
-import com.auction.client.Enum.AccountStatus;
-import com.auction.client.model.BaseEntity;
+import Enum.SystemRole;
+import Enum.AccountStatus;
 
 public class User extends BaseEntity {
     private String username;
