@@ -1,4 +1,4 @@
-package enum_;
+package Enum;
 
 public enum AuctionStatus {
     OPEN,

@@ -1,6 +1,6 @@
 package model;
 
-import enum_.AuctionStatus;
+import Enum.AuctionStatus;
 import observer.Observer;
 
 import java.time.LocalDateTime;
