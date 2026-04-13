@@ -19,10 +19,17 @@ public class AuctionManager {
         return null;
     }
 
-    public void setCurrentUser(User user) {}
-
+    //GETTER & SETTER
     public User getCurrentUser() {
-        return null;
+        return currentUser;
+    }
+
+    public void setCurrentUser(User user) {
+        this.currentUser = currentUser;
+    }
+
+    public Map<Long, Auction> getActiveAuction() {
+        return activeAuction;
     }
 
     public Auction createAuction(Auction newAuction) {
@@ -30,7 +37,7 @@ public class AuctionManager {
     }
 
     public Auction getAuctionById(Long id) {
-        return null;
+        return activeAuction.get(id);
     }
 
     public void placeBid(User user, Long auctionId, double amount) {}
