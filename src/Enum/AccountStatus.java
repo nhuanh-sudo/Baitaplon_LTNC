@@ -1,4 +1,5 @@
 package Enum;
 
-public enum AccountStatus {
+public enum AccountStatus{
+
 }
