@@ -19,7 +19,7 @@ public class AuctionManager {
 
     public static AuctionManager getInstance() {
         if (instance == null) {
-            instance == new AuctionManager();
+            instance = new AuctionManager();
         }
         return instance;
     }
