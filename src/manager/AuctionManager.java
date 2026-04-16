@@ -13,10 +13,15 @@ public class AuctionManager {
 
     private User currentUser;
 
-    private AuctionManager() {}
+    private AuctionManager() {
+        activeAuction = new HashMap<>();
+    }
 
     public static AuctionManager getInstance() {
-        return null;
+        if (instance == null) {
+            instance == new AuctionManager();
+        }
+        return instance;
     }
 
     //GETTER & SETTER
@@ -33,6 +38,8 @@ public class AuctionManager {
     }
 
     public Auction createAuction(Auction newAuction) {
+        activeAuctions.put(newAuction.getId(), newAuction);
+        System.out.println("Hệ thống đã ghi nhận phiên đấu giá mới");
         return newAuction;
     }
 
@@ -40,5 +47,15 @@ public class AuctionManager {
         return activeAuction.get(id);
     }
 
-    public void placeBid(User user, Long auctionId, double amount) {}
+    public void placeBid(User user, Long auctionId, double amount) {
+        Auction targetAuction = getAuctionById(auctionId);
+
+        if (targetAuction != null) {
+            BidTransaction newBid = new BidTransaction(user, amount);
+            targetAuction.addBid(newBid);
+            System.out.println("Yêu cầu đặt giá đã được gửi xuống Auction.");
+        } else {
+            System.out.println("Không timf thấy phiên đấu giá hợp lệ.");
+        }
+    }
 }
