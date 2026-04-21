@@ -9,12 +9,12 @@ import java.util.Map;
 public class AuctionManager {
     private static AuctionManager instance;
 
-    private Map<Long, Auction> activeAuction;
+    private Map<Long, Auction> activeAuctions;
 
     private User currentUser;
 
     private AuctionManager() {
-        activeAuction = new HashMap<>();
+        activeAuctions = new HashMap<>();
     }
 
     public static AuctionManager getInstance() {
@@ -30,11 +30,11 @@ public class AuctionManager {
     }
 
     public void setCurrentUser(User user) {
-        this.currentUser = currentUser;
+        this.currentUser = user;
     }
 
     public Map<Long, Auction> getActiveAuction() {
-        return activeAuction;
+        return activeAuctions;
     }
 
     public Auction createAuction(Auction newAuction) {
@@ -44,18 +44,18 @@ public class AuctionManager {
     }
 
     public Auction getAuctionById(Long id) {
-        return activeAuction.get(id);
+        return activeAuctions.get(id);
     }
 
     public void placeBid(User user, Long auctionId, double amount) {
         Auction targetAuction = getAuctionById(auctionId);
 
         if (targetAuction != null) {
-            BidTransaction newBid = new BidTransaction(user, amount);
+            BidTransaction newBid = new BidTransaction(user, amount,false);
             targetAuction.addBid(newBid);
             System.out.println("Yêu cầu đặt giá đã được gửi xuống Auction.");
         } else {
-            System.out.println("Không timf thấy phiên đấu giá hợp lệ.");
+            System.out.println("Không tìm thấy phiên đấu giá hợp lệ.");
         }
     }
 }
