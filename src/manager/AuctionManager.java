@@ -51,7 +51,7 @@ public class AuctionManager {
         Auction targetAuction = getAuctionById(auctionId);
 
         if (targetAuction != null) {
-            BidTransaction newBid = new BidTransaction(user, amount,false);
+            BidTransaction newBid = new BidTransaction(user, amount, false);
             targetAuction.addBid(newBid);
             System.out.println("Yêu cầu đặt giá đã được gửi xuống Auction.");
         } else {
