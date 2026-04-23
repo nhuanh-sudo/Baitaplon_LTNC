@@ -1,10 +1,16 @@
 package model;
 
 import java.time.LocalDateTime;
+
 public abstract class BaseEntity {
     protected Long id;
     protected LocalDateTime createdAt;
     protected LocalDateTime updatedAt;
+
+    public BaseEntity() {
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
 
     // Getter and Setter
     public Long getId() { return id; }
@@ -15,4 +21,13 @@ public abstract class BaseEntity {
 
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+
+    public void touch() {
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    @Override
+    public String toString() {
+        return "BaseEntity{ " + "id= " + id + ", createdAt= " + createdAt + ", updatedAt= " + updatedAt + "}";
+    }
 }
