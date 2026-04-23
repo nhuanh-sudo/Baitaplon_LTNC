@@ -13,6 +13,7 @@ public class Auction extends BaseEntity {
 
     private List<BidTransaction> bidHistory = new ArrayList<>();
     private List<Observer> observers = new ArrayList<>();
+    private List<AutoBidConfig> autoBidConfigs = new ArrayList<>();
 
     private double currentPrice;
     private LocalDateTime startTime;
@@ -43,6 +44,10 @@ public class Auction extends BaseEntity {
         // endTime = endTime + seconds
     }
 
+    public void addAutoBidConfig(AutoBidConfig config) {
+        // thêm config vào autoBidConfigs
+    }
+
     public double getCurrentPrice() {
         return currentPrice;
     }
@@ -50,6 +55,8 @@ public class Auction extends BaseEntity {
     public User getHighestBidder() {
         return highestBidder;
     }
+
+    public List<AutoBidConfig> getAutoBidConfigs() {return autoBidConfigs;}
 
     // ================= OBSERVER =================
 
