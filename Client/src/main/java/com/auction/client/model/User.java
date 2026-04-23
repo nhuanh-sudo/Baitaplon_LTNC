@@ -20,10 +20,6 @@ public class User extends BaseEntity {
     }
 
     //GETTER
-    public SystemRole getSystemRole() {
-        return this.systemRole;
-    }
-
     public String getUsername() {
         return this.username;
     }
@@ -36,15 +32,53 @@ public class User extends BaseEntity {
         return this.email;
     }
 
+    public SystemRole getSystemRole() {
+        return this.systemRole;
+    }
+
     public AccountStatus getAccountStatus() {
         return this.accountStatus;
     }
 
-    public void login() {}
+    //SETTER
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
-    public void logout() {}
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
 
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setSystemRole(SystemRole systemRole) {
+        this.systemRole = systemRole;
+    }
+
+    public void setAccountStatus(AccountStatus accountStatus) {
+        this.accountStatus = accountStatus;
+    }
+
+    public void login() {
+        if (this.accountStatus == AccountStatus.BANNED) {
+            System.out.println("Tài khoản '" + username + "' đã bị khoá. Không thể đăng nhập!");
+        } else {
+            System.out.println("Người dùng '" + username + "' đăng nhập thành công.");
+        }
+    }
+
+    public void logout() {
+        System.out.println("Người dùng '" + username + "' đã đăng xuất.");
+    }
+
+    // Kiểm tra xem người dùng có quyền quản trị không (ADMIN -> true, ngược lại false)
     public boolean isAdmin() {
-        return false;
+        boolean check = false;
+        if (this.systemRole == SystemRole.ADMIN) {
+            check = true;
+        }
+        return check;
     }
 }
