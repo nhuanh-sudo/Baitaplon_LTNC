@@ -20,6 +20,10 @@ public class User extends BaseEntity {
     }
 
     //GETTER
+    public SystemRole getSystemRole() {
+        return this.systemRole;
+    }
+
     public String getUsername() {
         return this.username;
     }
